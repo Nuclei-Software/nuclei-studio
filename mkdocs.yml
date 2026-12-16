@@ -34,6 +34,7 @@ nav:
     - 27-debug_with_multiple_ftdi_devices.md
     - 28-quick_porting_from_evalsoc_to_customsoc_based_on_Nuclei_SDK.md
     - 29-using_overlay_command_in_linker_scripts.md
+    - 30-gdb-version-failed-on-encrypted-pc.md
 exclude_docs: |
     0-*.md
 theme:
