@@ -48,7 +48,7 @@ Current thread 0x00000494 (most recent call first):
 
 之所以 VSCode 和 AI 工具正常，是因为 IP-guard 按进程/进程链放行：VSCode 或 AI 工具的进程在白名单内，或其调用链未被加密策略拦截，所以同一套工具链换个程序调用结果就不同。
 
-请将以下程序/目录加入 IP-guard 白名单（放行或排除加密）：
+可以将以下程序/目录及以其他相关的路径加入 IP-guard 白名单（放行或排除加密）或者关闭加密/终端管控软件：
 
 ```
 D:\NucleiStudio\NucleiStudio.exe
