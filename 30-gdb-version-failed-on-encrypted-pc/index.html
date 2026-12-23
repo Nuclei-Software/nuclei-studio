@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="../img/favicon.ico" rel="shortcut icon"/>
+<title>加密电脑上调试报 GDB version 错误，或者 JLink 调试无法暂停 - Nuclei Studio Supply Documents</title>
+<link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<link href="../extra.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u52a0\u5bc6\u7535\u8111\u4e0a\u8c03\u8bd5\u62a5 GDB version \u9519\u8bef\uff0c\u6216\u8005 JLink \u8c03\u8bd5\u65e0\u6cd5\u6682\u505c";
+        var mkdocs_page_input_path = "30-gdb-version-failed-on-encrypted-pc.md";
+        var mkdocs_page_url = null;
+      </script>
+<!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href=".."> Nuclei Studio Supply Documents
+        </a>
+</div>
+<div aria-label="导航栏" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../1-cannot-setup-guestmemory/">Failure to Start QEMU in Nuclei Studio Due to Insufficient Memory</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../2-qemu-glib-gio-unexpectedly/">Error When Debugging Programs with QEMU in Nuclei Studio on Windows 11</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../3-print_memor_usage_in_ide/">How to print memory usage in Nuclei Studio</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../4-use_pre_build_or_post_build/">Errors Occur When Using Pre-build Command/Post-build Command During Project Build</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../5-update_npk_to_support_nucleistudio_202310/">Upgrading npk.yml to Support Nuclei Studio 2023.10</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../6-gcc13_gen_rvv_instructions_when_rvv_enabled/">GCC13 auto generated RVV instructions when RVV enabled</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../7-update_nucleistudio_202310_to_fixed_version/">Updating Nuclei Studio 2023.10 to the Latest Fixed Version</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../8-openocd_202310_flashloader_flaws/">Issues with OpenOCD When Operating on NOR Flash Larger Than 16 MB</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../9-modify_the_cproject_file_to_change_the_project_to_gcc13/">Upgrading the Project Toolchain to GCC 13 by Modifying the .cproject File</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../10-compiling_projects_with_headless_in_nuclei_studio/">Compiling Projects from the Command Line in Nuclei Studio</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../11-openocd_reported_error_not_known_as_fespi_capable/">Error Reported by OpenOCD When Flashing a Program: Error: Device ID 0x1e200a6d is not known as FESPI capable</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../12-nucleisdk-0.5.0-dhrystone-score-lower-than-expected-in-IDE/">About the Inconsistency Between Dhrystone Benchmark Scores in the IDE and NSDK 0.5.0 Command-Line Scores</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../13-error_could_not_find_an_available_hardware_trigger/">Error: Couldn't find an available hardware trigger / Error: can't add breakpoint: resource not available</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../14-cannot_find_-lncrt_balanced_no_such_file_or_directory/">cannot find -lncrt_balanced: No such file or directory</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../15-unsatisfiedLinkError_of_swt-win32-4965r8_dll_on_windows7/">UnsatisfiedLinkError of swt-win32-4965r8.dll on Windows 7</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../16-incomplete_data_output_when_using_profiling_function/">Issues You May Encounter When Using the Profiling Feature</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../17-an_example_to_demonstrate_the_use_of_profiling_and_code_coverage/">An Example of Using the Profiling Feature in Nuclei Studio for Performance Tuning</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../18-demonstrate_NICE_VNICE_acceleration_of_the_Nuclei_Model_through_profiling/">Demonstrate NICE/VNICE Instruction Acceleration of the Nuclei Model through Profiling</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../19-rapid_verification_of_NICE_VNICE_acceleration_with_Nuclei_Model_and_NICE_Wizard/">Rapid Verification of NICE/VNICE Instruction Acceleration with Nuclei Model and NICE Wizard</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../20-quick_downloads_using_flash_programming/">Flash Programming Use Case</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../21-livewatch_for_monitoring_variables/">Using the Live Watch Feature</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../22-example_for_adding_new_instructions_in_llvm/">Tutorial for Adding Custom Assembly Instructions in LLVM</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../23-nuclei_debug_map_register_analyze/">How to Use the DebugMap Registers Provided by Nuclei to Analyze Error Scenarios</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../24-example_for_adding_new_instructions_in_binutils/">Tutorial for Adding Custom Assembly Instructions in binutils</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../25-nuclei_cross_trigger_in_openocd/">Guide to Using the Nuclei Cross-Trigger Feature in OpenOCD</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../26-debugging_support_for_freertos_by_openocd/">User Guide for FreeRTOS Debugging Support in OpenOCD</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../27-debug_with_multiple_ftdi_devices/">How to Debug with Multiple Hummingbird Debuggers Simultaneously</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../28-quick_porting_from_evalsoc_to_customsoc_based_on_Nuclei_SDK/">Quick Porting from evalsoc to customsoc Based on Nuclei SDK</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../29-using_overlay_command_in_linker_scripts/">Using the OVERLAY Command in Linker Scripts</a>
+</li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal current" href="#">加密电脑上调试报 GDB version 错误，或者 JLink 调试无法暂停</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#_1">问题说明</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#_2">解决方案</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="移动导航栏" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="..">Nuclei Studio Supply Documents</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="文档" class="icon icon-home" href=".."></a></li>
+<li class="breadcrumb-item active">加密电脑上调试报 GDB version 错误，或者 JLink 调试无法暂停</li>
+<li class="wy-breadcrumbs-aside">
+<a class="icon icon-github" href="https://github.com/Nuclei-Software/nuclei-studio/blob/main/30-gdb-version-failed-on-encrypted-pc.md"> 在GitHub上编辑</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main"><a class="md-content__icon pdf-download-btn" download href="../pdf/nuclei_studio_supply.pdf" title="Download"><i class="fa fas fa-download"></i><small> PDF</small></a>
+<div class="section" itemprop="articleBody">
+<h1 id="gdb-version-jlink">加密电脑上调试报 GDB version 错误，或者 JLink 调试无法暂停<a class="headerlink" href="#gdb-version-jlink" title="Permanent link">¶</a></h1>
+<h2 id="_1">问题说明<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>客户电脑安装了 IP-guard 等透明加密/终端管控软件，在 Nuclei Studio 中打开调试时，出现报错弹框：</p>
+<div class="codehilite"><pre><span></span><code><span class="s1">'Launching test1_debug_jlink'</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">encountered</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">problem</span><span class="o">.</span>
+
+<span class="n">Could</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">determine</span><span class="w"> </span><span class="n">GDB</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="n">after</span><span class="w"> </span><span class="n">sending</span><span class="p">:</span>
+<span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">toolchain</span>\<span class="n">gcc</span>\<span class="n">bin</span>\<span class="n">riscv64</span><span class="o">-</span><span class="n">unknown</span><span class="o">-</span><span class="n">elf</span><span class="o">-</span><span class="n">gdb</span><span class="o">.</span><span class="n">exe</span><span class="w"> </span><span class="o">--</span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="n">response</span><span class="p">:</span>
+</code></pre></div>
+<p><img alt="" src="../asserts/images/30/30-1.png"/></p>
+<p>在命令行中手动执行同样的 <code>riscv64-unknown-elf-gdb.exe --version</code>，可以看到 gdb 内置的 Python 初始化失败，报出类似如下错误：</p>
+<div class="codehilite"><pre><span></span><code>Python path configuration:
+  PYTHONHOME = (not set)
+  PYTHONPATH = (not set)
+  program name = 'python'
+  ...
+Fatal Python error: init_fs_encoding: failed to get the Python codec of the filesystem encoding
+Python runtime state: core initialized
+ValueError: source code string cannot contain null bytes
+
+Current thread 0x00000494 (most recent call first):
+&lt;no Python frame&gt;
+</code></pre></div>
+<p><img alt="" src="../asserts/images/30/30-2.png"/></p>
+<p>除 GDB 版本探测失败外，同一个客户的 JLink + Nuclei Studio（Eclipse 版本）调试时还出现<strong>无法暂停</strong>程序的问题。</p>
+<p>这个问题有以下特点：</p>
+<ul>
+<li>客户电脑是加密电脑，安装了 IP-guard 加密软件；</li>
+<li>同样一套 toolchain，在 VSCode 中使用正常；</li>
+<li>使用 AI 工具打开调试也正常；</li>
+<li>客户处理器为 N100EM，换普通电脑后一切正常。</li>
+</ul>
+<h2 id="_2">解决方案<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>经过定位，以上问题（gdb --version 失效、JLink 调试无法暂停）<strong>均由 IP-guard 加密软件对进程和文件的拦截导致</strong>，不是 IDE、GDB 或工具链的 bug，需要把调试相关程序加入 IP-guard 白名单后才能正常工作。</p>
+<p>原因说明：<code>riscv64-unknown-elf-gdb.exe</code> 内置了 Python 解释器，启动时要从同目录的 <code>python38.zip</code> / <code>DLLs</code> / <code>lib</code> 加载 <code>encodings</code> 等标准库模块。gdb 进程不在 IP-guard 白名单时，读取到的文件内容会被加密软件篡改（含 null bytes），Python 初始化失败，gdb 异常退出，IDE 的 <code>--version</code> 探测就拿不到结果。JLink 调试无法暂停也是加密软件拦截调试进程间通信导致的。</p>
+<p>之所以 VSCode 和 AI 工具正常，是因为 IP-guard 按进程/进程链放行：VSCode 或 AI 工具的进程在白名单内，或其调用链未被加密策略拦截，所以同一套工具链换个程序调用结果就不同。</p>
+<p>可以将以下程序/目录及以其他相关的路径加入 IP-guard 白名单（放行或排除加密）或者关闭加密/终端管控软件：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">NucleiStudio</span><span class="o">.</span><span class="n">exe</span>
+<span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">toolchain</span>\<span class="n">gcc</span>\<span class="n">bin</span>\<span class="n">riscv64</span><span class="o">-</span><span class="n">unknown</span><span class="o">-</span><span class="n">elf</span><span class="o">-</span><span class="n">gdb</span><span class="o">.</span><span class="n">exe</span>
+<span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">toolchain</span>\<span class="n">gcc</span>\<span class="n">bin</span>\<span class="n">python38</span><span class="o">.</span><span class="n">dll</span>
+<span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">toolchain</span>\<span class="n">gcc</span>\<span class="n">bin</span>\<span class="n">python38</span><span class="o">.</span><span class="n">zip</span>
+<span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">toolchain</span>\<span class="n">gcc</span>\<span class="n">bin</span>\<span class="n">DLLs</span>\
+<span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">toolchain</span>\<span class="n">gcc</span>\<span class="n">bin</span>\<span class="n">lib</span>\
+<span class="n">C</span><span class="p">:</span>\<span class="n">Program</span><span class="w"> </span><span class="n">Files</span>\<span class="n">SEGGER</span>\<span class="n">JLink_V844</span>\<span class="n">JLinkGDBServerCL</span><span class="o">.</span><span class="n">exe</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">Program</span><span class="w"> </span><span class="n">Files</span>\<span class="n">SEGGER</span>\<span class="n">JLink_V844</span>\<span class="n">JLink</span><span class="o">.</span><span class="n">exe</span>
+</code></pre></div>
+<p>如果使用 OpenOCD，还需加入：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">D</span><span class="p">:</span>\<span class="n">NucleiStudio</span>\<span class="n">toolchain</span>\<span class="n">openocd</span>\<span class="n">bin</span>\<span class="n">openocd</span><span class="o">.</span><span class="n">exe</span>
+</code></pre></div>
+<p>建议直接把整个 <code>D:\NucleiStudio\</code> 安装目录加入白名单/排除目录，避免遗漏其他工具（gcc、make、cmake 等）。</p>
+<p>加入白名单后，可以按以下步骤验证：</p>
+<ol>
+<li>在命令行执行 <code>riscv64-unknown-elf-gdb.exe --version</code>，能正常输出 <code>GNU gdb (GDB) ...</code> 版本横幅即表示放行成功；</li>
+<li>重启 IDE，重新打开调试，确认不再弹出 <code>Could not determine GDB version</code>；</li>
+<li>使用 JLink 调试，确认暂停/断点功能恢复正常。</li>
+</ol>
+<blockquote>
+<p>说明：不建议忽略 GDB 版本探测失败的弹框。Python 初始化失败意味着 gdb 的脚本/变量格式化功能异常，后续调试中的变量显示、断点、暂停都可能出问题。必须从加密软件白名单层面彻底解决。</p>
+</blockquote>
+</div>
+</div><footer>
+<div aria-label="页脚导航" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../29-using_overlay_command_in_linker_scripts/" title="Using the OVERLAY Command in Linker Scripts"><span class="icon icon-circle-arrow-left"></span> 上一章</a>
+</div>
+<hr/>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>All rights reserved</p>
+</div>
+
+  用<a href="https://www.mkdocs.org/">MkDocs</a>构建，使用<a href="https://readthedocs.org">Read the Docs</a>提供的<a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>。
+</footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="版本" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a class="fa fa-github" href="https://github.com/Nuclei-Software/nuclei-studio" style="color: #fcfcfc"> GitHub</a>
+</span>
+<span><a href="../29-using_overlay_command_in_linker_scripts/" style="color: #fcfcfc">« 上一章</a></span>
+</span>
+</div>
+<script src="../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "..";</script>
+<script src="../js/theme_extra.js"></script>
+<script src="../js/theme.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>
